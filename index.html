@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="ja">
+<title>カワウソとおさんぽ プライバシーポリシー / Otter Walk Privacy Policy</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbf7ef;
+    --surface: #fffdf9;
+    --text: #4a3b30;
+    --subtle: #85766a;
+    --accent: #4f8dba;
+    --on-accent: #ffffff;
+    --line: #ede6da;
+    --line-strong: #d9c2aa;
+    color-scheme: light;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f0f13;
+      --surface: #1a1a21;
+      --text: #f4f2ee;
+      --subtle: #9c9aa5;
+      --accent: #8ec5e8;
+      --on-accent: #10202c;
+      --line: #2c2c35;
+      --line-strong: #3f3f4a;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0f0f13;
+    --surface: #1a1a21;
+    --text: #f4f2ee;
+    --subtle: #9c9aa5;
+    --accent: #8ec5e8;
+    --on-accent: #10202c;
+    --line: #2c2c35;
+    --line-strong: #3f3f4a;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    background: var(--bg);
+  }
+
+  body {
+    color: var(--text);
+    font-family: "Karla", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    padding-inline: 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+
+  h1, h2 {
+    font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", ui-rounded, sans-serif;
+    font-weight: 800;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+
+  a { color: var(--text); text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+
+  .page {
+    max-width: 700px;
+    margin-inline: auto;
+    padding-block: 56px 96px;
+  }
+
+  header.masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+
+  .mark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mark-glyph {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    flex: none;
+  }
+
+  .mark-name {
+    font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", ui-rounded, sans-serif;
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .lang-toggle {
+    display: inline-flex;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .lang-toggle button {
+    font: inherit;
+    font-family: "Karla", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border: none;
+    background: transparent;
+    color: var(--subtle);
+    padding: 6px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .lang-toggle button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .titleblock h1 {
+    font-size: clamp(30px, 5vw, 40px);
+    margin: 0 0 10px;
+  }
+
+  .meta {
+    color: var(--subtle);
+    font-size: 14px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .meta span::before {
+    content: "";
+  }
+
+  section.policy { margin-top: 40px; }
+
+  section.policy section {
+    padding-top: 40px;
+    margin-top: 40px;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 24px;
+  }
+
+  section.policy section:first-child {
+    border-top: none;
+    padding-top: 0;
+    margin-top: 40px;
+  }
+
+  h2 {
+    font-size: 22px;
+    margin: 0 0 14px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  h2 .num {
+    font-family: "Karla", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--subtle);
+    letter-spacing: 0.02em;
+  }
+
+  section.policy p { margin: 0 0 14px; }
+  section.policy p:last-child { margin-bottom: 0; }
+
+  section.policy ul {
+    margin: 0 0 14px;
+    padding-left: 1.15em;
+  }
+
+  section.policy li { margin-bottom: 8px; }
+  section.policy li:last-child { margin-bottom: 0; }
+  section.policy li strong { font-weight: 700; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 0 0 14px;
+  }
+
+  .card p:last-child { margin-bottom: 0; }
+
+  footer.pagefoot {
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    color: var(--subtle);
+    font-size: 13.5px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 480px) {
+    .page { padding-block: 40px 72px; }
+  }
+</style>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="mark">
+      <img class="mark-glyph" src="icon.png" alt="">
+      <span class="mark-name" id="app-name">カワウソとおさんぽ</span>
+    </div>
+    <div class="lang-toggle" role="group" aria-label="Language / 言語">
+      <button type="button" id="btn-ja" aria-pressed="true">日本語</button>
+      <button type="button" id="btn-en" aria-pressed="false">English</button>
+    </div>
+  </header>
+
+  <div id="lang-ja">
+
+    <div class="titleblock">
+      <h1>プライバシーポリシー</h1>
+      <div class="meta">
+        <span>最終更新日: 2026年12月3日</span>
+      </div>
+    </div>
+
+    <section class="policy">
+
+      <section id="ja-collect">
+        <h2><span class="num">01</span>収集する情報</h2>
+        <p>「カワウソとおさんぽ」（以下「本アプリ」）は、氏名・メールアドレス・位置情報などの個人情報を収集しません。アカウント登録も不要です。歩数などの健康データ、日記の文章や写真は、お使いのiPhoneの中だけで扱い、開発者のサーバーに送られることはありません。</p>
+        <p>ただし、広告の表示のために外部のサービスを利用しており、その中で端末に関する技術的な情報が扱われることがあります。詳しくは「広告について」をご覧ください。</p>
+      </section>
+
+      <section id="ja-health">
+        <h2><span class="num">02</span>Appleヘルスケアのデータ</h2>
+        <p>本アプリは、歩数の表示・記録・グラフ、カワウソのポーズの切り替え、ウィジェットの表示のために、Appleヘルスケアから次のデータを読み取ります。読み取りは、初めて使うときにお尋ねし、許可された場合のみ行います。</p>
+        <ul>
+          <li>歩数</li>
+          <li>ウォーキング＋ランニングの距離</li>
+          <li>アクティブエネルギー（消費カロリー）</li>
+        </ul>
+        <p>ヘルスケアのデータは端末内でのみ使用し、開発者や第三者に送信したり、広告やマーケティングに利用したりすることはありません。ヘルスケアへの書き込みも行いません。</p>
+        <p>許可は、iPhoneの「設定」→「ヘルスケア」→「データアクセスとデバイス」→「カワウソとおさんぽ」からいつでも変更できます。</p>
+      </section>
+
+      <section id="ja-photos">
+        <h2><span class="num">03</span>写真とカメラ</h2>
+        <p>おさんぽ日記に写真をのせるときだけ、写真ライブラリまたはカメラを使います。選んだ写真・撮った写真は、本アプリの中（端末内）にだけ保存され、外部に送られることはありません。写真ライブラリ全体を読み取ったり、写真の位置情報を利用したりすることはありません。</p>
+      </section>
+
+      <section id="ja-notifications">
+        <h2><span class="num">04</span>通知</h2>
+        <p>通知をオンにした場合、おさんぽのお誘い・目標達成のお知らせ・夕方のお知らせを、端末内で予約して表示します（ローカル通知）。通知のために情報を外部に送ることはありません。通知は、アプリの設定やiPhoneの「設定」→「通知」からいつでも止められます。</p>
+      </section>
+
+      <section id="ja-ads">
+        <h2><span class="num">05</span>広告について</h2>
+        <p>本アプリは、無料でご利用いただくために、Google社が提供する広告配信サービス「Google AdMob」を使用して、画面下にバナー広告を表示しています。AdMobは、広告の配信・不正防止・利用状況の把握のために、端末の識別情報、おおよその位置情報、広告の表示・タップの履歴などの技術的な情報を取得することがあります。ヘルスケアのデータや日記の内容が広告に使われることはありません。</p>
+        <p>欧州経済領域（EEA）・英国・スイスでお使いの場合は、初めて起動したときに、Google社の同意メッセージで、広告のための情報の利用に同意するかをお尋ねします。同意しない場合も、アプリはそのまま使えます。同意の内容は、アプリの「設定」→「広告のプライバシー設定」からいつでも変更できます。</p>
+        <p>初めて起動したとき、トラッキングを使う理由を説明する画面のあとで、Apple社の「App Tracking Transparency」により、他社のアプリやWebサイトをまたいだトラッキング（追跡）を許可するかをお尋ねします。許可された場合は、あなたの興味・関心に合わせた広告が表示されることがあります。許可されなかった場合は、興味・関心に基づかない一般的な広告が表示されます。この設定は、iPhoneの「設定」→「プライバシーとセキュリティ」→「トラッキング」からいつでも変更できます。</p>
+        <p>「カワウソとおさんぽ プレミアム」を購入した場合は、広告を表示せず、同意メッセージやトラッキング許可の確認も行いません。</p>
+        <div class="card">
+          <p>AdMobによる情報の取り扱いの詳細は、Google社のプライバシーポリシーをご確認ください。<br><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></p>
+        </div>
+      </section>
+
+      <section id="ja-purchase">
+        <h2><span class="num">06</span>アプリ内課金</h2>
+        <p>本アプリでは、買い切りのアプリ内課金「カワウソとおさんぽ プレミアム」（ウィジェット・テーマカラー・ウィジェットのデザイン・広告なし）を販売しています。購入の手続きと支払いは、すべてApple社のApp Storeが行います。本アプリや開発者が、クレジットカードなどの支払い情報や、Apple IDの情報を受け取ることはありません。</p>
+        <p>購入済みかどうかは、Apple社の仕組み（StoreKit）で確認し、その結果だけを端末内に保存します。</p>
+      </section>
+
+      <section id="ja-storage">
+        <h2><span class="num">07</span>端末内に保存されるデータ</h2>
+        <p>次の情報は、お使いの端末内にのみ保存されます。開発者のサーバーへの送信は行われず、開発者を含め、ユーザー以外の誰も見ることはできません。</p>
+        <ul>
+          <li><strong>目標歩数</strong> — 目標歩数とその変更の履歴</li>
+          <li><strong>おさんぽ日記</strong> — あなたが書いた文章と、のせた写真</li>
+          <li><strong>設定</strong> — 通知の設定、テーマカラー、ウィジェットのデザイン</li>
+          <li><strong>ウィジェット用のデータ</strong> — ホーム画面のウィジェットに表示する今日と最近の歩数・目標（アプリとウィジェットの間で、端末内の共有領域を使って受け渡します）</li>
+          <li><strong>購入の状態</strong> — プレミアムを購入済みかどうか</li>
+        </ul>
+        <p>アプリを削除すると、これらのデータはすべて消去されます（ヘルスケアの記録は消えません）。なお、iPhoneのバックアップ（iCloudバックアップなど）を有効にしている場合、これらのデータがバックアップに含まれることがあります。バックアップの取り扱いはApple社が行います。</p>
+      </section>
+
+      <section id="ja-children">
+        <h2><span class="num">08</span>子どものプライバシー</h2>
+        <p>本アプリ自体は個人情報を収集しません。ただし、広告表示のためにGoogle AdMobを使用しているため、お子様が利用される場合は、保護者の方が本ポリシー（特に「広告について」）の内容を事前にご確認いただくことをおすすめします。本アプリは子どもを主な対象として作られたものではありません。</p>
+      </section>
+
+      <section id="ja-medical">
+        <h2><span class="num">09</span>健康に関するご注意</h2>
+        <p>本アプリは、日々の歩数を記録して楽しむためのものであり、医療機器ではありません。表示される数値は、病気の診断・治療・予防を目的としたものではありません。</p>
+      </section>
+
+      <section id="ja-changes">
+        <h2><span class="num">10</span>ポリシーの変更</h2>
+        <p>本ポリシーの内容は、法令の変更やアプリの機能追加に応じて更新されることがあります。重要な変更がある場合は、このページ上の「最終更新日」を更新してお知らせします。</p>
+      </section>
+
+      <section id="ja-contact">
+        <h2><span class="num">11</span>お問い合わせ</h2>
+        <p>本ポリシーについてご質問がある場合は、下記までご連絡ください。</p>
+        <p><a href="mailto:app.contact001@gmail.com">app.contact001@gmail.com</a></p>
+      </section>
+
+    </section>
+
+    <footer class="pagefoot">
+      <span>© 2026 カワウソとおさんぽ</span>
+      <span><a href="support.html">サポート</a> ・ app.contact001@gmail.com</span>
+    </footer>
+
+  </div>
+
+  <div id="lang-en" hidden>
+
+    <div class="titleblock">
+      <h1>Privacy Policy</h1>
+      <div class="meta">
+        <span>Last updated: December 3, 2026</span>
+      </div>
+    </div>
+
+    <section class="policy">
+
+      <section id="en-collect">
+        <h2><span class="num">01</span>Information We Collect</h2>
+        <p>Otter Walk (the “App”) does not collect personal information such as your name, email address or location. No account is required. Health data such as your steps, and the text and photos in your diary, are handled only on your iPhone and are never sent to the developer's servers.</p>
+        <p>However, the App uses an external service to show ads, which may handle technical information about your device. See “Advertising” for details.</p>
+      </section>
+
+      <section id="en-health">
+        <h2><span class="num">02</span>Apple Health Data</h2>
+        <p>To show your steps, records and charts, change the otter's pose and display the widget, the App reads the following data from Apple Health. You are asked for permission the first time, and data is read only if you allow it.</p>
+        <ul>
+          <li>Steps</li>
+          <li>Walking + Running Distance</li>
+          <li>Active Energy (calories)</li>
+        </ul>
+        <p>Health data is used only on your device. It is never sent to the developer or third parties, and never used for advertising or marketing. The App does not write any data to Health.</p>
+        <p>You can change the permission anytime in Settings → Health → Data Access & Devices → Otter Walk.</p>
+      </section>
+
+      <section id="en-photos">
+        <h2><span class="num">03</span>Photos and Camera</h2>
+        <p>The App uses your photo library or camera only when you add photos to your walk diary. Photos you pick or take are stored only inside the App on your device and are never sent anywhere. The App does not read your whole library or use photo location data.</p>
+      </section>
+
+      <section id="en-notifications">
+        <h2><span class="num">04</span>Notifications</h2>
+        <p>If you turn notifications on, walk reminders, goal alerts and evening notes are scheduled and shown on your device (local notifications). No information is sent anywhere for notifications. You can turn them off anytime in the App's settings or in Settings → Notifications.</p>
+      </section>
+
+      <section id="en-ads">
+        <h2><span class="num">05</span>Advertising</h2>
+        <p>To keep the App free, it shows banner ads at the bottom of the screen using Google AdMob, an advertising service provided by Google. AdMob may collect technical information such as device identifiers, approximate location, and ad view and tap history to deliver ads, prevent fraud and measure usage. Your Health data and diary are never used for ads.</p>
+        <p>If you use the App in the European Economic Area (EEA), the UK or Switzerland, Google's consent message asks whether you agree to the use of information for ads when you first launch the App. You can keep using the App even if you don't agree. You can change your choice anytime in the App's Settings → Ad privacy settings.</p>
+        <p>On first launch, after a screen explaining why, Apple's App Tracking Transparency asks whether you allow tracking across other companies' apps and websites. If you allow it, you may see ads based on your interests. If not, you'll see general ads that aren't based on your interests. You can change this anytime in Settings → Privacy & Security → Tracking.</p>
+        <p>If you purchase Otter Walk Premium, no ads are shown, and the consent message and tracking request are not displayed.</p>
+        <div class="card">
+          <p>For details on how AdMob handles information, see Google's Privacy Policy.<br><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></p>
+        </div>
+      </section>
+
+      <section id="en-purchase">
+        <h2><span class="num">06</span>In-App Purchase</h2>
+        <p>The App offers a one-time in-app purchase, Otter Walk Premium (widgets, theme colors, widget design and no ads). All purchases and payments are handled by Apple's App Store. Neither the App nor the developer receives your payment information or Apple Account details.</p>
+        <p>Whether you have purchased Premium is checked with Apple's StoreKit, and only that result is stored on your device.</p>
+      </section>
+
+      <section id="en-storage">
+        <h2><span class="num">07</span>Data Stored on Your Device</h2>
+        <p>The following information is stored only on your device. It is never sent to the developer's servers, and no one but you — including the developer — can see it.</p>
+        <ul>
+          <li><strong>Step goal</strong> — your daily goal and its change history</li>
+          <li><strong>Walk diary</strong> — the text you write and the photos you add</li>
+          <li><strong>Settings</strong> — notification settings, theme color and widget design</li>
+          <li><strong>Widget data</strong> — today's and recent steps and goals shown in the Home Screen widget (passed between the App and the widget through shared storage on the device)</li>
+          <li><strong>Purchase status</strong> — whether you have purchased Premium</li>
+        </ul>
+        <p>Deleting the App erases all of this data (your Health records are not affected). If iPhone backups (such as iCloud Backup) are turned on, this data may be included in your backups, which are handled by Apple.</p>
+      </section>
+
+      <section id="en-children">
+        <h2><span class="num">08</span>Children's Privacy</h2>
+        <p>The App itself does not collect personal information. However, because it uses Google AdMob to show ads, we recommend that parents review this policy (especially “Advertising”) before children use the App. The App is not designed primarily for children.</p>
+      </section>
+
+      <section id="en-medical">
+        <h2><span class="num">09</span>Health Notice</h2>
+        <p>The App is for recording and enjoying your daily steps and is not a medical device. The values shown are not intended to diagnose, treat or prevent any disease.</p>
+      </section>
+
+      <section id="en-changes">
+        <h2><span class="num">10</span>Changes to This Policy</h2>
+        <p>This policy may be updated in response to changes in laws or new features. If there are important changes, we will update the “Last updated” date on this page.</p>
+      </section>
+
+      <section id="en-contact">
+        <h2><span class="num">11</span>Contact</h2>
+        <p>If you have any questions about this policy, please contact us at:</p>
+        <p><a href="mailto:app.contact001@gmail.com">app.contact001@gmail.com</a></p>
+      </section>
+
+    </section>
+
+    <footer class="pagefoot">
+      <span>© 2026 Otter Walk</span>
+      <span><a href="support.html">Support</a> ・ app.contact001@gmail.com</span>
+    </footer>
+
+  </div>
+
+</div>
+
+<script>
+  (function () {
+    var ja = document.getElementById('lang-ja');
+    var en = document.getElementById('lang-en');
+    var btnJa = document.getElementById('btn-ja');
+    var btnEn = document.getElementById('btn-en');
+    var name = document.getElementById('app-name');
+
+    function show(lang) {
+      var isJa = lang === 'ja';
+      ja.hidden = !isJa;
+      en.hidden = isJa;
+      btnJa.setAttribute('aria-pressed', String(isJa));
+      btnEn.setAttribute('aria-pressed', String(!isJa));
+      document.documentElement.lang = lang;
+      name.textContent = isJa ? 'カワウソとおさんぽ' : 'Otter Walk';
+      try { localStorage.setItem('otterwalk-privacy-lang', lang); } catch (e) {}
+    }
+
+    btnJa.addEventListener('click', function () { show('ja'); });
+    btnEn.addEventListener('click', function () { show('en'); });
+
+    var saved = null;
+    try { saved = localStorage.getItem('otterwalk-privacy-lang'); } catch (e) {}
+
+    // 保存した言語がなければ、ブラウザの言語が日本語以外のときは英語で表示する
+    if (saved === 'en' || (!saved && !/^ja/i.test(navigator.language || ''))) {
+      show('en');
+    }
+  })();
+</script>

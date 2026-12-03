@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="ja">
+<title>カワウソとおさんぽ サポート / Otter Walk Support</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbf7ef;
+    --surface: #fffdf9;
+    --text: #4a3b30;
+    --subtle: #85766a;
+    --accent: #4f8dba;
+    --on-accent: #ffffff;
+    --line: #ede6da;
+    --line-strong: #d9c2aa;
+    color-scheme: light;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f0f13;
+      --surface: #1a1a21;
+      --text: #f4f2ee;
+      --subtle: #9c9aa5;
+      --accent: #8ec5e8;
+      --on-accent: #10202c;
+      --line: #2c2c35;
+      --line-strong: #3f3f4a;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0f0f13;
+    --surface: #1a1a21;
+    --text: #f4f2ee;
+    --subtle: #9c9aa5;
+    --accent: #8ec5e8;
+    --on-accent: #10202c;
+    --line: #2c2c35;
+    --line-strong: #3f3f4a;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    background: var(--bg);
+  }
+
+  body {
+    color: var(--text);
+    font-family: "Karla", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    padding-inline: 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+
+  h1, h2 {
+    font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", ui-rounded, sans-serif;
+    font-weight: 800;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+
+  a { color: var(--text); text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+
+  .page {
+    max-width: 700px;
+    margin-inline: auto;
+    padding-block: 56px 96px;
+  }
+
+  header.masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+
+  .mark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mark-glyph {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    flex: none;
+  }
+
+  .mark-name {
+    font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", ui-rounded, sans-serif;
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .lang-toggle {
+    display: inline-flex;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .lang-toggle button {
+    font: inherit;
+    font-family: "Karla", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border: none;
+    background: transparent;
+    color: var(--subtle);
+    padding: 6px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .lang-toggle button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .titleblock h1 {
+    font-size: clamp(30px, 5vw, 40px);
+    margin: 0 0 10px;
+  }
+
+  .meta {
+    color: var(--subtle);
+    font-size: 14px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .meta span::before {
+    content: "";
+  }
+
+  section.policy { margin-top: 40px; }
+
+  section.policy section {
+    padding-top: 40px;
+    margin-top: 40px;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 24px;
+  }
+
+  section.policy section:first-child {
+    border-top: none;
+    padding-top: 0;
+    margin-top: 40px;
+  }
+
+  h2 {
+    font-size: 22px;
+    margin: 0 0 14px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  h2 .num {
+    font-family: "Karla", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--subtle);
+    letter-spacing: 0.02em;
+  }
+
+  section.policy p { margin: 0 0 14px; }
+  section.policy p:last-child { margin-bottom: 0; }
+
+  section.policy ul {
+    margin: 0 0 14px;
+    padding-left: 1.15em;
+  }
+
+  section.policy li { margin-bottom: 8px; }
+  section.policy li:last-child { margin-bottom: 0; }
+  section.policy li strong { font-weight: 700; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 0 0 14px;
+  }
+
+  .card p:last-child { margin-bottom: 0; }
+
+  footer.pagefoot {
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    color: var(--subtle);
+    font-size: 13.5px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 480px) {
+    .page { padding-block: 40px 72px; }
+  }
+</style>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="mark">
+      <img class="mark-glyph" src="icon.png" alt="">
+      <span class="mark-name" id="app-name">カワウソとおさんぽ</span>
+    </div>
+    <div class="lang-toggle" role="group" aria-label="Language / 言語">
+      <button type="button" id="btn-ja" aria-pressed="true">日本語</button>
+      <button type="button" id="btn-en" aria-pressed="false">English</button>
+    </div>
+  </header>
+
+  <div id="lang-ja">
+
+    <div class="titleblock">
+      <h1>サポート</h1>
+      <div class="meta">
+        <span>最終更新日: 2026年12月3日</span>
+      </div>
+    </div>
+
+    <section class="policy">
+
+      <section id="ja-contact">
+        <h2><span class="num">01</span>お問い合わせ</h2>
+        <p>アプリの不具合報告・ご要望・その他ご質問は、下記のメールアドレスまでご連絡ください。内容を確認し、順次対応いたします。不具合のご報告の際は、お使いのiPhoneの機種とiOSのバージョンを添えていただけると助かります。</p>
+        <p><a href="mailto:app.contact001@gmail.com">app.contact001@gmail.com</a></p>
+      </section>
+
+      <section id="ja-howto">
+        <h2><span class="num">02</span>使い方</h2>
+        <ul>
+          <li><strong>ホーム</strong> — 今日の歩数と、目標までの進み具合が表示されます。目標に近づくほど、カワウソのポーズが変わります。</li>
+          <li><strong>記録</strong> — 日・週・月ごとの歩数をグラフやカレンダーで見られます。カレンダーの日付をタップすると、その日の詳しい記録と日記が開きます。</li>
+          <li><strong>日記</strong> — その日のおさんぽのことを、文章と写真（4枚まで）で残せます。過去の日の日記は、記録のカレンダーから書けます。</li>
+          <li><strong>目標歩数</strong> — 「設定」→「目標歩数」からいつでも変えられます。変更は今日から反映され、過去の記録の達成判定は変わりません。</li>
+        </ul>
+      </section>
+
+      <section id="ja-nosteps">
+        <h2><span class="num">03</span>歩数が表示されない</h2>
+        <p>本アプリは、Appleヘルスケアに記録された歩数を表示します。次の手順で、読み取りが許可されているか確認してください。</p>
+        <ul>
+          <li>iPhoneの「設定」アプリを開く</li>
+          <li>「ヘルスケア」→「データアクセスとデバイス」を開く</li>
+          <li>「カワウソとおさんぽ」を選ぶ</li>
+          <li>「歩数」「ウォーキング＋ランニングの距離」「アクティブエネルギー」をオンにする</li>
+        </ul>
+        <p>Appleのしくみ上、アプリからは読み取りが許可されているかを確認できないため、許可されていない場合も「データが見つかりません」と表示されます。iPhoneを持ち歩いていない時間の歩数は、Apple Watchなどを使っていない限り記録されません。</p>
+      </section>
+
+      <section id="ja-distance">
+        <h2><span class="num">04</span>距離やカロリーが「未取得」になる</h2>
+        <p>距離やアクティブエネルギーがヘルスケアに記録されていない場合は「未取得」と表示します。本アプリは、歩数から推定した値を実測値のように表示することはしません。上の「歩数が表示されない」の手順で、距離とアクティブエネルギーの読み取りもオンになっているか確認してください。</p>
+      </section>
+
+      <section id="ja-widget">
+        <h2><span class="num">05</span>ウィジェットを追加するには</h2>
+        <p>ウィジェットは「カワウソとおさんぽ プレミアム」の機能です。</p>
+        <ul>
+          <li>ホーム画面の何もないところを長押しする</li>
+          <li>左上の「編集」→「ウィジェットを追加」を選ぶ</li>
+          <li>「カワウソとおさんぽ」を選び、小・中・大からサイズを選ぶ</li>
+        </ul>
+        <p>ウィジェットの歩数は、アプリを開いたときや、iPhoneが新しい歩数を知らせたときに更新されます。iOSのしくみ上、すぐに反映されないことがあります。しばらく更新されないときは、アプリを一度開いてください。</p>
+      </section>
+
+      <section id="ja-notifications">
+        <h2><span class="num">06</span>通知が届かない</h2>
+        <p>アプリの「設定」→「通知設定」で「通知を受け取る」がオンになっているか、またiPhoneの「設定」→「通知」→「カワウソとおさんぽ」で通知が許可されているかを確認してください。おさんぽのお誘いは、その日の目標を達成していると届きません。</p>
+      </section>
+
+      <section id="ja-premium">
+        <h2><span class="num">07</span>カワウソとおさんぽ プレミアム</h2>
+        <p>「カワウソとおさんぽ プレミアム」は、一度購入するとずっと使える買い切りのアプリ内課金です。アプリの「設定」→「プレミアムを解放する」から購入できます。</p>
+        <ul>
+          <li><strong>ウィジェット</strong> — 今日の歩数とカワウソをホーム画面に（小・中・大）</li>
+          <li><strong>テーマカラー</strong> — 5色と、好きな色を選べる「じぶん色」</li>
+          <li><strong>ウィジェットのデザイン</strong> — 背景の色・枠線の種類と色</li>
+          <li><strong>広告なし</strong> — 画面下の広告が表示されなくなります</li>
+        </ul>
+        <p>機種変更やアプリの入れ直しをしたときは、購入したときと同じApple IDでサインインし、「設定」→「購入を復元する」を押してください。もう一度お支払いいただく必要はありません。</p>
+        <p>支払いはApple社のApp Storeが行います。返金をご希望の場合は、Apple社の「問題を報告する」ページ（reportaproblem.apple.com）からお申し込みください。返金の可否はApple社が判断します。</p>
+      </section>
+
+      <section id="ja-data">
+        <h2><span class="num">08</span>日記や写真が消えた</h2>
+        <p>目標・日記・写真などのデータは、お使いの端末内にのみ保存されています。アプリを削除すると消えてしまい、開発者が元に戻すことはできません。機種変更の際は、iPhoneのバックアップ（iCloudバックアップなど）からの復元をご利用ください。ヘルスケアの歩数の記録は、アプリを削除しても消えません。</p>
+      </section>
+
+      <section id="ja-ads">
+        <h2><span class="num">09</span>広告について</h2>
+        <p>本アプリは、無料でご利用いただくために、画面の下にバナー広告を表示しています。「カワウソとおさんぽ プレミアム」を購入すると、広告は表示されなくなります。欧州経済領域（EEA）・英国・スイスでお使いの場合は、アプリの「設定」→「広告のプライバシー設定」から、広告についての同意をいつでも変更できます。広告の取り扱いについては、プライバシーポリシーの「広告について」をご覧ください。</p>
+      </section>
+
+      <section id="ja-language">
+        <h2><span class="num">10</span>表示される言語</h2>
+        <p>本アプリは、日本語・英語・中国語（繁体字）・韓国語・ドイツ語・フランス語・スペイン語に対応しています。iPhoneで選んでいる言語で表示され、それ以外の言語のときは英語で表示されます。アプリごとに言語を変えたいときは、iPhoneの「設定」→「カワウソとおさんぽ」→「言語」から選べます。</p>
+      </section>
+
+    </section>
+
+    <footer class="pagefoot">
+      <span>© 2026 カワウソとおさんぽ</span>
+      <span><a href="index.html">プライバシーポリシー</a> ・ app.contact001@gmail.com</span>
+    </footer>
+
+  </div>
+
+  <div id="lang-en" hidden>
+
+    <div class="titleblock">
+      <h1>Support</h1>
+      <div class="meta">
+        <span>Last updated: December 3, 2026</span>
+      </div>
+    </div>
+
+    <section class="policy">
+
+      <section id="en-contact">
+        <h2><span class="num">01</span>Contact</h2>
+        <p>For bug reports, requests or any other questions, please email us at the address below. We'll review your message and reply as soon as we can. When reporting a bug, it helps to include your iPhone model and iOS version.</p>
+        <p><a href="mailto:app.contact001@gmail.com">app.contact001@gmail.com</a></p>
+      </section>
+
+      <section id="en-howto">
+        <h2><span class="num">02</span>How to Use</h2>
+        <ul>
+          <li><strong>Home</strong> — Shows today's steps and your progress toward your goal. The otter's pose changes as you get closer to your goal.</li>
+          <li><strong>Records</strong> — See your steps by day, week or month in charts and a calendar. Tap a date in the calendar to see that day's details and diary.</li>
+          <li><strong>Diary</strong> — Keep a record of your walk with text and up to 4 photos. You can write entries for past days from the calendar in Records.</li>
+          <li><strong>Daily goal</strong> — Change it anytime in Settings → Daily goal. Changes apply from today; past results stay the same.</li>
+        </ul>
+      </section>
+
+      <section id="en-nosteps">
+        <h2><span class="num">03</span>Steps Don't Appear</h2>
+        <p>The App shows the steps recorded in Apple Health. Please check that read access is allowed:</p>
+        <ul>
+          <li>Open the Settings app on your iPhone</li>
+          <li>Go to Health → Data Access & Devices</li>
+          <li>Choose “Otter Walk”</li>
+          <li>Turn on Steps, Walking + Running Distance and Active Energy</li>
+        </ul>
+        <p>Apple doesn't let apps check whether read access is allowed, so “No data found” is also shown when access is off. Steps taken without your iPhone are not recorded unless you use a device such as Apple Watch.</p>
+      </section>
+
+      <section id="en-distance">
+        <h2><span class="num">04</span>Distance or Calories Show “N/A”</h2>
+        <p>If distance or active energy isn't recorded in Health, “N/A” is shown. The App never presents estimates from steps as measured values. Follow the steps in “Steps Don't Appear” and make sure distance and active energy are turned on too.</p>
+      </section>
+
+      <section id="en-widget">
+        <h2><span class="num">05</span>Adding the Widget</h2>
+        <p>Widgets are a Otter Walk Premium feature.</p>
+        <ul>
+          <li>Touch and hold an empty area of the Home Screen</li>
+          <li>Tap “Edit” at the top left → “Add Widget”</li>
+          <li>Choose “Otter Walk” and pick small, medium or large</li>
+        </ul>
+        <p>The widget updates when you open the App or when your iPhone reports new steps. Because of how iOS works, updates may take a while. If the widget hasn't updated for some time, open the App once.</p>
+      </section>
+
+      <section id="en-notifications">
+        <h2><span class="num">06</span>Notifications Don't Arrive</h2>
+        <p>Check that “Receive notifications” is on in the App's Settings → Notification settings, and that notifications are allowed in iPhone Settings → Notifications → Otter Walk. Walk reminders aren't sent on days you've already reached your goal.</p>
+      </section>
+
+      <section id="en-premium">
+        <h2><span class="num">07</span>Otter Walk Premium</h2>
+        <p>Otter Walk Premium is a one-time in-app purchase that's yours forever. You can buy it from the App's Settings → Unlock Premium.</p>
+        <ul>
+          <li><strong>Widgets</strong> — Today's steps and the otter on your Home Screen (small, medium, large)</li>
+          <li><strong>Theme colors</strong> — 5 colors plus “My color”, which you can pick freely</li>
+          <li><strong>Widget design</strong> — Background color, border style and border color</li>
+          <li><strong>No ads</strong> — The banner ads at the bottom are removed</li>
+        </ul>
+        <p>After switching devices or reinstalling the App, sign in with the same Apple Account you used to purchase and tap Settings → Restore Purchase. You won't be charged again.</p>
+        <p>Payments are handled by Apple's App Store. To request a refund, please use Apple's “Report a Problem” page (reportaproblem.apple.com). Refunds are at Apple's discretion.</p>
+      </section>
+
+      <section id="en-data">
+        <h2><span class="num">08</span>My Diary or Photos Are Gone</h2>
+        <p>Your goal, diary, photos and other data are stored only on your device. Deleting the App erases them, and the developer cannot restore them. When switching devices, please restore from an iPhone backup (such as iCloud Backup). Your step records in Health are not deleted when you delete the App.</p>
+      </section>
+
+      <section id="en-ads">
+        <h2><span class="num">09</span>About Ads</h2>
+        <p>To keep the App free, banner ads are shown at the bottom of the screen. Purchasing Otter Walk Premium removes them. If you use the App in the EEA, the UK or Switzerland, you can change your ad consent anytime in the App's Settings → Ad privacy settings. For how ads handle information, see “Advertising” in the Privacy Policy.</p>
+      </section>
+
+      <section id="en-language">
+        <h2><span class="num">10</span>Languages</h2>
+        <p>The App is available in Japanese, English, Traditional Chinese, Korean, German, French and Spanish. It follows the language selected on your iPhone and uses English for other languages. To choose a language just for this App, go to iPhone Settings → Otter Walk → Language.</p>
+      </section>
+
+    </section>
+
+    <footer class="pagefoot">
+      <span>© 2026 Otter Walk</span>
+      <span><a href="index.html">Privacy Policy</a> ・ app.contact001@gmail.com</span>
+    </footer>
+
+  </div>
+
+</div>
+
+<script>
+  (function () {
+    var ja = document.getElementById('lang-ja');
+    var en = document.getElementById('lang-en');
+    var btnJa = document.getElementById('btn-ja');
+    var btnEn = document.getElementById('btn-en');
+    var name = document.getElementById('app-name');
+
+    function show(lang) {
+      var isJa = lang === 'ja';
+      ja.hidden = !isJa;
+      en.hidden = isJa;
+      btnJa.setAttribute('aria-pressed', String(isJa));
+      btnEn.setAttribute('aria-pressed', String(!isJa));
+      document.documentElement.lang = lang;
+      name.textContent = isJa ? 'カワウソとおさんぽ' : 'Otter Walk';
+      try { localStorage.setItem('otterwalk-support-lang', lang); } catch (e) {}
+    }
+
+    btnJa.addEventListener('click', function () { show('ja'); });
+    btnEn.addEventListener('click', function () { show('en'); });
+
+    var saved = null;
+    try { saved = localStorage.getItem('otterwalk-support-lang'); } catch (e) {}
+
+    // 保存した言語がなければ、ブラウザの言語が日本語以外のときは英語で表示する
+    if (saved === 'en' || (!saved && !/^ja/i.test(navigator.language || ''))) {
+      show('en');
+    }
+  })();
+</script>
